@@ -18,16 +18,17 @@ try:
 
     query = """
     INSERT INTO products
-    (product_name, brand, category_id, price, discount, stock, size, color)
-    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+    (product_name, brand, category_id,
+     price, discount, stock, size, color)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
     """
 
     values = (
-        product_name, brand, category_id, price, discount, stock, size, color
+        product_name, brand, category_id,
+        price, discount, stock, size, color
     )
 
     cursor.execute(query, values)
-
     conn.commit()
 
     print("Product Added Successfully!")
